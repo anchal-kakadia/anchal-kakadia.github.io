@@ -1,0 +1,40 @@
+/* SVG scenes only: Astryx has no component for drawn, moving illustrations. */
+.scene { display: block; width: 100%; height: auto; overflow: hidden; }
+.scene g, .scene path, .scene rect {
+  transition: transform 900ms cubic-bezier(.32, .72, 0, 1), opacity 500ms ease-out, fill 600ms ease-out;
+}
+.scene-text { font: 500 24px 'Figtree Variable', system-ui, sans-serif; fill: var(--color-text-primary); }
+.scene-text-dark { font: 600 24px 'Figtree Variable', system-ui, sans-serif; fill: #0f3029; }
+@media (prefers-reduced-motion: reduce) { .scene g, .scene path, .scene rect { transition: none; } }
+.note { transform-box: fill-box; transform-origin: center; }
+.scene .note { transition: transform 450ms cubic-bezier(.32, .72, 0, 1), opacity 350ms ease-out 150ms; }
+.scene .note-gone { transform: scale(.2) rotate(-14deg); opacity: 0; }
+.scene .plane { opacity: 0; animation: fly 1400ms cubic-bezier(.4, 0, .3, 1) 350ms both; }
+@keyframes fly {
+  0% { transform: translate(118px, 118px) rotate(-22deg) scale(.4); opacity: 0; }
+  15% { transform: translate(176px, 88px) rotate(-26deg) scale(1); opacity: 1; }
+  50% { transform: translate(300px, 34px) rotate(4deg); opacity: 1; }
+  88% { transform: translate(440px, 96px) rotate(34deg) scale(.8); opacity: 1; }
+  100% { transform: translate(462px, 102px) rotate(34deg) scale(.3); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .scene .plane { animation: none; } .scene .note { transition: none; } }
+.route { display: block; width: 100%; height: auto; }
+.route text { font: 16px var(--font-family-body, inherit); fill: var(--color-text-primary); }
+.route .route-note { font-size: 14px; fill: var(--color-text-secondary); }
+.route-line { stroke-dasharray: 1; animation: route-line 2800ms linear 200ms both; }
+.route-stop { transform-box: fill-box; transform-origin: center; animation: route-stop 300ms cubic-bezier(.32, .72, 0, 1) both; }
+@keyframes route-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes route-stop { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .route-line, .route-stop { animation: none; } }
+/* Anchal's photo, and the hobby badge beside it */
+.me { display: block; width: 100%; height: auto; overflow: visible; }
+.me-badge { transform-box: fill-box; transform-origin: center; animation: me-pop 420ms cubic-bezier(.32, .72, 0, 1); }
+@keyframes me-pop { from { transform: scale(.4) rotate(-20deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .me-badge { animation: none; } }
+/* Things you can press inside a drawing */
+.tap { cursor: pointer; outline: none; }
+.tap:focus-visible > :first-child { stroke: var(--color-accent); stroke-width: 6; }
+.wave-bar { transform-box: fill-box; transform-origin: center; }
+.scene .wave-on { animation: wave-on 420ms ease-in-out infinite alternate; }
+@keyframes wave-on { from { transform: scaleY(.35); } to { transform: scaleY(1.500); } }
+@media (prefers-reduced-motion: reduce) { .scene .wave-on { animation: none; } }

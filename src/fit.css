@@ -1,0 +1,51 @@
+/* Page layout that depends on the window's height, which Astryx props can't express.
+   Small screens stack and scroll. Large ones show one section per screen. */
+.screen { scroll-margin-top: 52px; }
+.world { display: grid; gap: var(--spacing-8); width: 100%; max-width: 35rem; margin-inline: auto; }
+.world > * { min-width: 0; }
+
+/* The interview happens in a room: a wall, a floor, and three things standing in it. */
+#interview > .astryx-section { background: linear-gradient(to top, #a99fdb 0 30%, #d6d0f2 0); }
+.room { display: grid; gap: var(--spacing-6); grid-template-areas: 'questions' 'me' 'answer'; }
+.room > * { min-width: 0; }
+.room-questions { grid-area: questions; } .room-me { grid-area: me; scroll-margin-top: 72px; } .room-answer { grid-area: answer; scroll-margin-top: 72px; }
+.room-card { background: var(--color-background-surface); border-radius: var(--radius-page); }
+.room-me .me { max-width: 17rem; }
+.part { transition: opacity 300ms ease-out; }
+.hello .me { max-width: 15.500rem; } .beyond .me { max-width: 18rem; }
+.bubble { background: var(--color-background-muted); border-radius: var(--radius-page); width: 100%; }
+
+@media (min-width: 760px) and (max-width: 1199px), (min-width: 760px) and (max-height: 699px) {
+  .world:not(.world-half) { max-width: 74rem; grid-template-columns: 1fr 1fr; align-items: center; column-gap: var(--spacing-10); }
+  .world:not(.world-half) > :is(.world-did, .world-stack) { grid-column: 1 / -1; }
+}
+
+@media (min-width: 1200px) and (min-height: 700px) {
+  /* A minimum, not a fixed height: if someone enlarges text, the section grows instead of cutting it off. */
+  .screen { min-height: calc(100svh - 52px); display: grid; }
+  .screen > .astryx-section { display: grid; align-content: center; padding-block: 24px; }
+  .room { grid-template-columns: minmax(0, 9fr) minmax(0, 7fr) minmax(0, 16fr); grid-template-areas: 'questions me answer'; align-items: end; }
+  .room { gap: var(--spacing-4) var(--spacing-6); } .room-questions { align-self: center; } .room-answer { align-self: center; }
+  .about.about { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); }
+  .contact.contact { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); }
+  .answers.answers { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); }
+  .hero.hero { grid-template-columns: minmax(0, 13fr) minmax(0, 6fr); }
+  .world {
+    max-width: 92rem; gap: var(--spacing-5) var(--spacing-10); align-items: center;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 15fr) minmax(0, 13fr);
+    grid-template-areas: 'intro scene did' 'stack scene did'; grid-template-rows: 1fr auto;
+  }
+  .world-intro { grid-area: intro; } .world-scene { grid-area: scene; } .world-did { grid-area: did; } .world-stack { grid-area: stack; }
+  .world-half {
+    max-width: 44rem; column-gap: var(--spacing-8); align-items: start; grid-template-columns: 1fr 1fr; grid-template-rows: none;
+    grid-template-areas: 'intro scene' 'did did' 'stack stack';
+  }
+  .world-half .world-did > :first-child { grid-column: 1 / -1; }
+  .world-half .world-did { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--spacing-8); }
+}
+/* The same layout, scaled to the window: smaller on short laptops, larger on big monitors. */
+@media (min-width: 1200px) and (min-height: 700px) and (max-height: 859px) { .fit { zoom: .92; } }
+@media (min-width: 1200px) and (min-height: 700px) and (max-height: 779px) { .fit { zoom: .86; } }
+@media (min-width: 1200px) and (min-height: 700px) and (max-height: 739px) { .fit { zoom: .82; } }
+@media (min-width: 1700px) and (min-height: 960px) { .fit { zoom: 1.15; } }
+@media (min-width: 2200px) and (min-height: 1200px) { .fit { zoom: 1.35; } }
